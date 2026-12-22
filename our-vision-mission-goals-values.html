@@ -1,0 +1,1838 @@
+<!DOCTYPE html>
+<!--
+  ======================================================================
+  NATIONAL TRADE PORTAL: OUR VISION, MISSION, GOALS AND VALUES
+  Page address: https://nto.gov.pg/our-vision-mission-goals-values/
+
+  WHAT IS IN THIS FILE
+     1. HEAD ................ page title, search description, icon
+     2. STYLES .............. colours, layout, tablet and phone rules
+     3. HEADER .............. logo and main menu
+     4. BANNER .............. page title and "About the NTO" links
+     5. VISION AND MISSION
+     6. GOALS ............... the five goals
+     7. VALUES .............. the seven values
+     8. CONTACT ............. phone, email, complaints button
+     9. FOOTER
+    10. COMPLAINTS .......... the pop-up form
+    11. SCRIPTS ............. menu, pop-up, patterns, scroll effects
+
+  TO CHANGE THE WORDING
+    Go to section 5, 6 or 7 and edit the text between the tags.
+  ======================================================================
+-->
+<html lang="en-PG">
+
+<head>
+  <!-- ==================== 1. HEAD ==================== -->
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Our vision, mission, goals and values | National Trade Portal</title>
+  <meta name="description" content="The vision, mission, goals and corporate values that guide Papua New Guinea's National Trade Office.">
+  <link rel="canonical" href="https://nto.gov.pg/our-vision-mission-goals-values/">
+
+  <!-- How the page looks when shared on Facebook or LinkedIn -->
+  <meta property="og:title" content="Our vision, mission, goals and values">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nto.gov.pg/our-vision-mission-goals-values/">
+  <meta property="og:site_name" content="National Trade Portal">
+
+  <link rel="icon" href="https://nto.gov.pg/wp-content/uploads/2022/11/cropped-NTO-Logo-Trans-32x32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="https://nto.gov.pg/wp-content/uploads/2022/11/cropped-NTO-Logo-Trans-180x180.png">
+
+  <!-- ==================== 2. STYLES ==================== -->
+  <style>
+    /* ---------- Font: Baloo 2 ---------- */
+    @font-face {
+      font-family: "Baloo 2";
+      src: url("https://cdn.jsdelivr.net/npm/@fontsource-variable/baloo-2@5/files/baloo-2-latin-wght-normal.woff2") format("woff2");
+      font-weight: 400 800;
+      font-display: swap;
+    }
+
+    /* ---------- Colours and spacing: change them here once ---------- */
+    :root {
+      /* Main site colours */
+      --red: #c1282a;
+      --navy: #0c1831;
+      --charcoal: #383838;
+      --grey: #eaeaea;
+      --white: #ffffff;
+
+      /* Accents from the NTO logo */
+      --logo-yellow: #fcf00c;
+      --logo-orange: #fe7a04;
+      --logo-red: #f7331a;
+      --flame: linear-gradient(90deg, var(--logo-yellow), var(--logo-orange) 50%, var(--logo-red));
+
+      /* Space at the left and right edges of the page */
+      --gutter: clamp(18px, 4vw, 56px);
+    }
+
+    /* ---------- Basics ---------- */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      overflow-x: clip;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font: 500 1.125rem/1.5 "Baloo 2", "Trebuchet MS", Arial, sans-serif;
+      color: var(--navy);
+      background: var(--white);
+    }
+
+    h1, h2, h3, p, ul, ol, address {
+      margin: 0;
+    }
+
+    ul,
+    ol {
+      padding: 0;
+      list-style: none;
+    }
+
+    img,
+    canvas,
+    svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-underline-offset: 0.16em;
+    }
+
+    button,
+    input,
+    textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    h1,
+    h2 {
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.022em;
+      text-wrap: balance;
+    }
+
+    /* Clear outline for people who use a keyboard */
+    :focus-visible {
+      outline: 3px solid var(--navy);
+      outline-offset: 3px;
+      box-shadow: 0 0 0 3px var(--white);
+    }
+
+    .on-dark :focus-visible {
+      outline-color: var(--white);
+      box-shadow: none;
+    }
+
+    /* Keeps content centred, with space at the edges */
+    .wrap {
+      max-width: calc(1320px + 2 * var(--gutter));
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -999px;
+      z-index: 100;
+      padding: 12px 20px;
+      border-radius: 99px;
+      background: var(--red);
+      color: var(--white);
+    }
+
+    .skip-link:focus {
+      left: 12px;
+      top: 12px;
+    }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-block;
+      padding: 13px 26px 11px;
+      border: 2px solid var(--red);
+      border-radius: 99px;
+      background: var(--red);
+      color: var(--white);
+      font-weight: 700;
+      line-height: 1.35;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+    }
+
+    .btn:hover {
+      border-color: var(--white);
+      background: var(--white);
+      color: var(--navy);
+    }
+
+    .btn-outline {
+      border-color: var(--white);
+      background: transparent;
+    }
+
+    /* ---------- Header and menu ---------- */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      margin-bottom: -104px;
+      padding: 14px var(--gutter);
+    }
+
+    .header-bar {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      max-width: 1320px;
+      min-height: 76px;
+      margin: auto;
+      padding: 8px 10px 8px 20px;
+      border-radius: 38px;
+      background: var(--white);
+      box-shadow: 0 6px 24px #0c183126;
+      transition: min-height 0.3s;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-right: auto;
+      line-height: 1.1;
+      text-decoration: none;
+    }
+
+    /* The logo picture itself is in the last <style> block of this file */
+    .brand-logo {
+      flex: none;
+      width: 108px;
+      height: 60px;
+      background: center / contain no-repeat;
+    }
+
+    .brand strong {
+      display: block;
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .brand small {
+      font-size: 0.95rem;
+      color: var(--charcoal);
+    }
+
+    .menu {
+      display: flex;
+      align-items: center;
+    }
+
+    .menu > li {
+      position: relative;
+    }
+
+    .menu > li > button,
+    .menu > li > a {
+      display: block;
+      padding: 12px 12px 10px;
+      border: 0;
+      border-radius: 99px;
+      background: none;
+      font-size: 1.0625rem;
+      font-weight: 600;
+      line-height: 1.4;
+      text-decoration: none;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .menu > li > button:hover,
+    .menu > li > a:hover,
+    .menu > li > button[aria-expanded="true"] {
+      background: var(--grey);
+    }
+
+    /* Small red arrow beside each menu name */
+    .menu > li > button::after {
+      content: "";
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      margin: 0 0 4px 8px;
+      border: solid var(--red);
+      border-width: 0 2.5px 2.5px 0;
+      transform: rotate(45deg);
+    }
+
+    .menu > li > button[aria-expanded="true"]::after {
+      margin-bottom: 0;
+      transform: rotate(225deg);
+    }
+
+    .menu .login {
+      margin-left: 8px;
+      padding: 16px 24px 14px;
+      background: var(--red);
+      color: var(--white);
+    }
+
+    .menu .login:hover {
+      background: var(--navy);
+    }
+
+    .submenu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 20px);
+      right: 0;
+      min-width: 260px;
+      padding: 14px;
+      border-radius: 26px;
+      background: var(--white);
+      box-shadow: 0 16px 48px #0c183140;
+    }
+
+    .submenu-wide {
+      left: 0;
+      right: auto;
+      width: 560px;
+      columns: 2;
+      column-gap: 8px;
+    }
+
+    button[aria-expanded="true"] + .submenu {
+      display: block;
+    }
+
+    .submenu li {
+      break-inside: avoid;
+    }
+
+    .submenu a {
+      display: block;
+      padding: 10px 14px 8px;
+      border-radius: 14px;
+      line-height: 1.25;
+      text-decoration: none;
+    }
+
+    .submenu a:hover,
+    .submenu a[aria-current] {
+      background: var(--red);
+      color: var(--white);
+    }
+
+    .menu-button {
+      display: none; /* only shown on tablets and phones */
+      padding: 12px 22px 10px;
+      border: 0;
+      border-radius: 99px;
+      background: var(--red);
+      color: var(--white);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Small ship that shows how far down the page you are */
+    .progress {
+      position: absolute;
+      left: 150px;
+      right: 220px;
+      bottom: 0;
+      height: 3px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+
+    .progress span {
+      position: absolute;
+      inset: 0;
+      border-radius: 9px;
+      background: var(--flame);
+      transform: scaleX(var(--progress, 0));
+      transform-origin: left;
+    }
+
+    .progress svg {
+      position: absolute;
+      bottom: -6px;
+      left: calc(var(--progress, 0) * 100%);
+      width: 34px;
+      margin-left: -17px;
+    }
+
+    .scrolled .header-bar {
+      min-height: 64px;
+    }
+
+    .scrolled .progress {
+      opacity: 1;
+    }
+
+    /* ---------- Banner ---------- */
+    .banner {
+      position: relative;
+      overflow: hidden;
+      padding-top: clamp(150px, 14vw, 200px);
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    .banner .wrap {
+      position: relative;
+      z-index: 1;
+    }
+
+    .breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 10px;
+    }
+
+    .breadcrumb li + li::before {
+      content: "/";
+      margin-right: 10px;
+    }
+
+    .banner h1 {
+      margin-top: 14px;
+      max-width: 13em;
+      font-size: clamp(2.5rem, 5.4vw, 4.8rem);
+    }
+
+    /* Woven pattern on the right side of the banner */
+    .banner-weave {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 34%;
+      height: 100%;
+      -webkit-mask: linear-gradient(90deg, transparent, #000 75%);
+      mask: linear-gradient(90deg, transparent, #000 75%);
+    }
+
+    /* Links to the other "About the NTO" pages */
+    .about-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 34px;
+    }
+
+    .about-links a {
+      display: block;
+      padding: 9px 20px 7px;
+      border: 2px solid var(--white);
+      border-radius: 99px;
+      background: var(--navy);
+      font-weight: 600;
+      line-height: 1.35;
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .about-links a:hover,
+    .about-links a[aria-current] {
+      background: var(--white);
+      color: var(--navy);
+    }
+
+    .wave {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 70px;
+      margin-top: 34px;
+    }
+
+    /* ---------- Vision ---------- */
+    .vision {
+      padding-block: clamp(48px, 6vw, 88px) clamp(72px, 9vw, 130px);
+      background: var(--grey);
+    }
+
+    .vision h2,
+    .mission h2 {
+      font-size: 1.6rem;
+      letter-spacing: 0;
+      color: var(--red);
+    }
+
+    /* The vision is the largest text on the page */
+    .vision-text {
+      max-width: 21em;
+      margin-top: 16px;
+      font-size: clamp(1.9rem, 4.4vw, 3.9rem);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+    }
+
+    /* ---------- Mission ---------- */
+    .mission {
+      position: relative;
+      display: grid;
+      grid-template-columns: 0.7fr 1.6fr;
+      margin-top: clamp(48px, 6vw, 88px);
+      overflow: hidden;
+      border-radius: 44px;
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    .mission canvas {
+      width: 100%;
+      height: 100%;
+      min-height: 220px;
+    }
+
+    .mission-text {
+      padding: clamp(30px, 5vw, 72px);
+    }
+
+    .mission h2 {
+      color: var(--logo-yellow);
+    }
+
+    .mission p {
+      margin-top: 14px;
+      font-size: clamp(1.35rem, 2.3vw, 2rem);
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    /* Line in the logo colours along the bottom of the panel */
+    .mission::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 8px;
+      background: var(--flame);
+    }
+
+    /* ---------- Goals ---------- */
+    .goals {
+      padding-block: clamp(72px, 9vw, 130px);
+    }
+
+    .goals .wrap {
+      display: grid;
+      grid-template-columns: 0.55fr 1.6fr;
+      gap: clamp(32px, 5vw, 80px);
+      align-items: start;
+    }
+
+    /* The heading stays in view while the goals scroll past */
+    .goals-heading {
+      position: sticky;
+      top: 128px;
+    }
+
+    .goals h2,
+    .values h2 {
+      font-size: clamp(2.4rem, 4.6vw, 4rem);
+    }
+
+    /* The route: a dotted line with a ship that sails down it */
+    .goal-list {
+      position: relative;
+      padding-left: 84px;
+    }
+
+    .goal-list::before {
+      content: "";
+      position: absolute;
+      top: 40px;
+      bottom: 40px;
+      left: 27px;
+      border-left: 6px dotted var(--navy);
+    }
+
+    .route {
+      position: absolute;
+      top: 40px;
+      bottom: 40px;
+      left: 27px;
+      width: 6px;
+    }
+
+    .route span {
+      position: absolute;
+      inset: 0;
+      border-radius: 9px;
+      background: linear-gradient(var(--logo-yellow), var(--logo-orange) 50%, var(--logo-red));
+      transform: scaleY(var(--sailed, 0));
+      transform-origin: top;
+    }
+
+    .route svg {
+      position: absolute;
+      top: calc(var(--sailed, 0) * 100%);
+      left: 50%;
+      width: 60px;
+      max-width: none;
+      transform: translate(-50%, -50%);
+    }
+
+    .goal {
+      display: grid;
+      grid-template-columns: 96px 1fr;
+      align-items: start;
+      padding: clamp(22px, 2.6vw, 36px);
+      border-radius: 32px;
+      background: var(--grey);
+    }
+
+    .goal + .goal {
+      margin-top: 16px;
+    }
+
+    .goal-number {
+      font-size: 3.2rem;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: 0;
+      color: var(--red);
+    }
+
+    .goal h3 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.015em;
+    }
+
+    .goal p,
+    .goal li {
+      font-size: 1.2rem;
+      line-height: 1.4;
+    }
+
+    .goal h3 + ul {
+      margin-top: 12px;
+    }
+
+    /* Red dot in front of each point */
+    .goal li {
+      position: relative;
+      padding-left: 24px;
+    }
+
+    .goal li + li {
+      margin-top: 10px;
+    }
+
+    .goal li::before {
+      content: "";
+      position: absolute;
+      top: 0.45em;
+      left: 0;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--red);
+    }
+
+    /* ---------- Values ---------- */
+    .values {
+      padding-block: clamp(72px, 9vw, 130px);
+      background: var(--grey);
+    }
+
+    .values-intro {
+      max-width: 44em;
+      margin-top: 20px;
+      font-size: 1.25rem;
+      line-height: 1.45;
+    }
+
+    .value-list {
+      margin-top: 44px;
+    }
+
+    /* One row for each value: pattern, name, two commitments */
+    .value {
+      display: grid;
+      grid-template-columns: 132px 0.9fr 1fr 1fr;
+      gap: clamp(20px, 2.6vw, 40px);
+      align-items: center;
+      overflow: hidden;
+      border-radius: 32px;
+      background: var(--white);
+      transition: background 0.25s, color 0.25s;
+    }
+
+    .value + .value {
+      margin-top: 12px;
+    }
+
+    .value-pattern {
+      position: relative;
+      align-self: stretch;
+      min-height: 150px;
+      overflow: hidden;
+    }
+
+    .value-pattern canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+
+    .value h3 {
+      padding-block: 22px;
+      font-size: 1.6rem;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.015em;
+      text-wrap: balance;
+    }
+
+    .value h3 span {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--red);
+      transition: color 0.25s;
+    }
+
+    .value p {
+      align-self: center;
+      padding-block: 22px;
+      line-height: 1.4;
+    }
+
+    .value p:last-child {
+      padding-right: 32px;
+    }
+
+    .value:hover {
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    .value:hover h3 span {
+      color: var(--logo-yellow);
+    }
+
+    .value:hover canvas {
+      transform: scale(1.12);
+    }
+
+    /* ---------- Contact ---------- */
+    .contact {
+      padding-block: clamp(56px, 7vw, 100px);
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    .contact .wrap {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: clamp(32px, 6vw, 96px);
+      align-items: end;
+    }
+
+    .contact h2 {
+      font-size: clamp(2.2rem, 4.2vw, 3.7rem);
+    }
+
+    .contact-email {
+      display: inline-block;
+      margin-top: 20px;
+      font-size: clamp(1.4rem, 2.6vw, 2.1rem);
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .contact address {
+      font-style: normal;
+    }
+
+    .contact-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    /* ---------- Footer ---------- */
+    .footer {
+      position: relative;
+      padding-block: 32px;
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    .footer::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 8px;
+      background: var(--flame);
+    }
+
+    .footer .wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px 28px;
+    }
+
+    .footer img {
+      width: 88px;
+    }
+
+    .footer p {
+      margin-right: auto;
+      line-height: 1.35;
+    }
+
+    /* ---------- Complaints pop-up ---------- */
+    .complaints {
+      width: min(560px, calc(100% - 28px));
+      max-height: calc(100dvh - 28px);
+      padding: clamp(24px, 4vw, 40px);
+      border: 0;
+      border-radius: 36px;
+      color: var(--navy);
+    }
+
+    .complaints::backdrop {
+      background: #0c1831cc;
+    }
+
+    .complaints-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .complaints h2 {
+      font-size: 2.2rem;
+    }
+
+    .complaints-close {
+      padding: 9px 18px 7px;
+      border: 0;
+      border-radius: 99px;
+      background: var(--grey);
+      font-weight: 600;
+      line-height: 1.35;
+      cursor: pointer;
+    }
+
+    .complaints label {
+      display: block;
+      margin-top: 14px;
+      font-weight: 600;
+    }
+
+    .complaints input:not([type="hidden"]),
+    .complaints textarea {
+      display: block;
+      width: 100%;
+      padding: 11px 16px 9px;
+      border: 2px solid var(--charcoal);
+      border-radius: 16px;
+      background: var(--white);
+      font-weight: 500;
+    }
+
+    .complaints .btn {
+      margin-top: 20px;
+    }
+
+    .complaints .btn:hover {
+      border-color: var(--navy);
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    /* ---------- Scroll effects ----------
+       The "motion" class is added by the script, and only when the
+       visitor has not switched animations off on their device. */
+    .motion .reveal {
+      opacity: 0;
+      transform: translateY(46px);
+    }
+
+    .motion .reveal.shown {
+      opacity: 1;
+      transform: none;
+      transition: opacity 0.7s ease var(--delay, 0ms), transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) var(--delay, 0ms);
+    }
+
+    /* Words of the vision light up as they are reached */
+    .motion .word {
+      opacity: 0.22;
+      transition: opacity 0.35s;
+    }
+
+    .motion .word.lit {
+      opacity: 1;
+    }
+
+    /* ==================================================================
+       SCREEN SIZES
+       Everything above is the computer layout.
+       ================================================================== */
+
+    /* ---------- Small laptops: tighter menu ---------- */
+    @media (max-width: 1420px) {
+      .header-bar {
+        gap: 10px;
+      }
+
+      .brand-logo {
+        width: 94px;
+        height: 52px;
+      }
+
+      .brand strong {
+        font-size: 1.15rem;
+        white-space: nowrap;
+      }
+
+      .menu > li > button,
+      .menu > li > a {
+        padding-inline: 8px;
+        font-size: 1rem;
+      }
+
+      .menu .login {
+        padding-inline: 18px;
+      }
+    }
+
+    /* ---------- Tablets and below: menu opens from a button ---------- */
+    @media (max-width: 1240px) {
+      .menu-button {
+        display: block;
+      }
+
+      .main-nav {
+        display: none;
+        position: absolute;
+        top: calc(100% + 10px);
+        left: 0;
+        right: 0;
+        max-height: calc(100vh - 120px);
+        overflow: auto;
+        padding: 14px;
+        border-radius: 30px;
+        background: var(--white);
+        box-shadow: 0 16px 48px #0c183140;
+      }
+
+      .main-nav.open,
+      .menu {
+        display: block;
+      }
+
+      .menu > li > button,
+      .menu > li > a {
+        width: 100%;
+        padding: 14px 18px 12px;
+        font-size: 1.2rem;
+        text-align: left;
+      }
+
+      .menu > li > button::after {
+        float: right;
+        margin-top: 8px;
+      }
+
+      .submenu,
+      .submenu-wide {
+        position: static;
+        width: auto;
+        padding: 4px 8px 12px;
+        columns: auto;
+        box-shadow: none;
+      }
+
+      .menu .login {
+        margin: 10px 0 0;
+        text-align: center;
+      }
+
+      .progress {
+        left: 120px;
+        right: 136px;
+      }
+    }
+
+    /* ---------- Tablets: sections stack, values become two columns ---------- */
+    @media (max-width: 1020px) {
+      .goals .wrap,
+      .contact .wrap {
+        grid-template-columns: 1fr;
+      }
+
+      .goals-heading {
+        position: static;
+      }
+
+      .value {
+        grid-template-columns: 110px 1fr 1fr;
+        gap: 0 26px;
+      }
+
+      .value-pattern {
+        grid-row: span 2;
+      }
+
+      .value h3 {
+        grid-column: 2 / -1;
+        padding-bottom: 0;
+      }
+
+      .value p {
+        align-self: start;
+        padding-block: 10px 24px;
+      }
+
+      .value p:last-child {
+        padding-right: 26px;
+      }
+    }
+
+    /* ---------- Phones: everything in one column ---------- */
+    @media (max-width: 640px) {
+      .header {
+        padding-inline: 10px;
+      }
+
+      .header-bar {
+        padding-left: 14px;
+      }
+
+      .brand {
+        gap: 8px;
+      }
+
+      .brand-logo {
+        width: 80px;
+        height: 44px;
+      }
+
+      .brand strong {
+        font-size: 1.05rem;
+      }
+
+      .brand small {
+        font-size: 0.85rem;
+      }
+
+      .menu-button {
+        padding-inline: 16px;
+      }
+
+      .banner-weave {
+        width: 60%;
+        height: 136px;
+      }
+
+      .wave {
+        height: 40px;
+      }
+
+      .about-links a {
+        padding-inline: 16px;
+        font-size: 1.05rem;
+      }
+
+      .mission {
+        grid-template-columns: 1fr;
+        border-radius: 32px;
+      }
+
+      .mission canvas {
+        height: 130px;
+        min-height: 0;
+      }
+
+      .goal-list {
+        padding-left: 44px;
+      }
+
+      .goal-list::before,
+      .route {
+        left: 10px;
+      }
+
+      .route svg {
+        width: 46px;
+      }
+
+      .goal {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        border-radius: 26px;
+      }
+
+      .goal-number {
+        font-size: 2.5rem;
+      }
+
+      .goal h3 {
+        font-size: 1.5rem;
+      }
+
+      .goal p,
+      .goal li {
+        font-size: 1.125rem;
+      }
+
+      /* Pattern on top, then the name and both commitments */
+      .value {
+        grid-template-columns: 1fr;
+        border-radius: 26px;
+      }
+
+      .value-pattern {
+        grid-row: auto;
+        min-height: 64px;
+      }
+
+      .value h3,
+      .value p,
+      .value p:last-child {
+        grid-column: 1;
+        padding: 0 20px;
+      }
+
+      .value h3 {
+        margin-top: 18px;
+      }
+
+      .value p {
+        margin-top: 12px;
+      }
+
+      .value p:last-child {
+        margin-bottom: 22px;
+      }
+    }
+
+    /* ---------- Very small phones ---------- */
+    @media (max-width: 400px) {
+      .progress {
+        display: none;
+      }
+
+      .brand strong {
+        white-space: normal;
+      }
+    }
+
+    /* ---------- Visitors who prefer no animation ---------- */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .value,
+      .value canvas {
+        transition: none;
+      }
+    }
+
+    /* ---------- Printing ---------- */
+    @media print {
+      .header,
+      .wave,
+      .banner-weave,
+      .about-links,
+      .contact-buttons {
+        display: none;
+      }
+
+      .banner,
+      .contact,
+      .footer,
+      .mission {
+        background: none;
+        color: #000;
+      }
+
+      .motion .reveal,
+      .motion .word {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+
+  <!-- Logo picture, stored inside the page. No need to edit this line. -->
+  <style>.brand-logo { background-image: url("data:image/webp;base64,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"); }</style>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ==================== 3. HEADER ==================== -->
+  <header class="header">
+    <div class="header-bar">
+
+      <!-- Logo and site name -->
+      <a class="brand" href="index.html">
+        <span class="brand-logo"></span>
+        <span>
+          <strong>National Trade Portal</strong>
+          <small>Papua New Guinea</small>
+        </span>
+      </a>
+
+      <!-- Menu button for tablets and phones -->
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+
+      <!-- Main menu -->
+      <nav class="main-nav" id="main-nav" aria-label="Main">
+        <ul class="menu">
+          <li>
+            <button type="button" aria-expanded="false" aria-controls="menu-office">Trade Office</button>
+            <ul class="submenu submenu-wide" id="menu-office">
+              <li><a href="our-management-team.html">Our management team</a></li>
+              <li><a href="our-vision-mission-goals-values.html" aria-current="page">Vision, mission, goals and values</a></li>
+              <li><a href="our-mandate.html">Our mandate</a></li>
+              <li><a href="corporate-values.html">Corporate values</a></li>
+              <li><a href="policy-statements.html">Policy statements</a></li>
+              <li><a href="trade-office-divisions.html">Trade Office divisions</a></li>
+              <li><a href="https://nto.gov.pg/message-from-chief-trade-officer/">CTO’s desk</a></li>
+              <li><a href="e-documents.html">e-Documents</a></li>
+              <li><a href="news.html">News</a></li>
+              <li><a href="https://nto.gov.pg/events-calendar/">Events calendar</a></li>
+              <li><a href="https://nto.gov.pg/forums/">Forums</a></li>
+              <li><a href="https://nto.gov.pg/video-records/">Video records</a></li>
+              <li><a href="https://nto.gov.pg/job-vacancies/">Job vacancies</a></li>
+              <li><a href="https://www.pngeutra2.org.pg/">EU-TRA-2 portal</a></li>
+            </ul>
+          </li>
+
+          <li>
+            <button type="button" aria-expanded="false" aria-controls="menu-png">For Papua New Guineans</button>
+            <ul class="submenu submenu-wide" id="menu-png">
+              <li><a href="https://nto.gov.pg/doing-business-in-png/">Doing business in PNG</a></li>
+              <li><a href="https://nto.gov.pg/for-importers/">For importers</a></li>
+              <li><a href="https://nto.gov.pg/exporters/">For exporters</a></li>
+              <li><a href="https://nto.gov.pg/document/sme-export-guide-2023/">SME Export Guide 2023</a></li>
+              <li><a href="https://nto.gov.pg/export-markets/">Export markets</a></li>
+              <li><a href="https://nto.gov.pg/trade-agreements/">Trade agreements</a></li>
+              <li><a href="https://nto.gov.pg/business-directory/wpbdp_category/sme-listing/">SME listing</a></li>
+              <li><a href="https://nto.gov.pg/business-directory/?wpbdp_view=submit_listing">Add an SME listing</a></li>
+            </ul>
+          </li>
+
+          <li>
+            <button type="button" aria-expanded="false" aria-controls="menu-international">For international</button>
+            <ul class="submenu" id="menu-international">
+              <li><a href="https://nto.gov.pg/invest-in-png/">Invest in PNG</a></li>
+              <li><a href="https://nto.gov.pg/buy-from-png/">Buy from PNG</a></li>
+            </ul>
+          </li>
+
+          <li>
+            <button type="button" aria-expanded="false" aria-controls="menu-agencies">Key agencies</button>
+            <ul class="submenu" id="menu-agencies">
+              <li><a href="https://commodities.nto.gov.pg/">PNG commodities</a></li>
+              <li><a href="https://facilitation.nto.gov.pg/">Trade facilitation</a></li>
+            </ul>
+          </li>
+
+          <li><a href="https://nto.gov.pg/contact/">Contact</a></li>
+          <li><a class="login" href="https://nto.gov.pg/my-account/">Log in or register</a></li>
+        </ul>
+      </nav>
+
+      <!-- Small ship that moves along as you scroll -->
+      <div class="progress" aria-hidden="true">
+        <span></span>
+        <svg viewBox="0 0 40 24">
+          <path fill="#0c1831" d="M6 5h7v8H6zM15 7h8v6h-8zM24 7h8v6h-8z"/>
+          <path fill="#c1282a" d="M1 13h38l-6 10H6z"/>
+        </svg>
+      </div>
+
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ==================== 4. BANNER ==================== -->
+    <section class="banner on-dark">
+      <canvas class="banner-weave" data-weave="diamonds" aria-hidden="true"></canvas>
+
+      <div class="wrap">
+        <nav aria-label="Breadcrumb">
+          <ol class="breadcrumb">
+            <li><a href="index.html">Home</a></li>
+            <li>National Trade Office</li>
+          </ol>
+        </nav>
+
+        <h1>Our vision, mission, goals and values</h1>
+
+        <!-- Other pages in this part of the site -->
+        <nav aria-label="About the National Trade Office">
+          <ul class="about-links">
+            <li><a href="our-management-team.html">Management team</a></li>
+            <li><a href="our-vision-mission-goals-values.html" aria-current="page">Vision and mission</a></li>
+            <li><a href="our-mandate.html">Our mandate</a></li>
+            <li><a href="corporate-values.html">Corporate values</a></li>
+            <li><a href="policy-statements.html">Policy statements</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <!-- Wave between the banner and the team -->
+      <svg class="wave" viewBox="0 0 1920 70" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="#c1282a" d="M0 22Q120 -8 240 22T480 22 720 22 960 22 1200 22 1440 22 1680 22 1920 22V71H0Z"/>
+        <path fill="#eaeaea" d="M0 44Q160 14 320 44T640 44 960 44 1280 44 1600 44 1920 44V71H0Z"/>
+      </svg>
+    </section>
+
+    <!-- ==================== 5. VISION AND MISSION ==================== -->
+    <section class="vision">
+      <div class="wrap">
+        <h2>Vision</h2>
+        <p class="vision-text">To be the Champion and Driving Force to make Trade a Strategic Tool for Economic Growth, Development, and Prosperity of our Country.</p>
+
+        <div class="mission reveal">
+          <canvas data-weave="diamonds" aria-hidden="true"></canvas>
+          <div class="mission-text">
+            <h2>Mission</h2>
+            <p>To provide the necessary leadership, linking all trade regulators and practitioners and the oversight in the implementation of the National Trade Policy.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. GOALS ==================== -->
+    <section class="goals">
+      <div class="wrap">
+        <h2 class="goals-heading">Goals</h2>
+
+        <div class="goal-list">
+          <!-- Ship that sails down the route while scrolling -->
+          <div class="route" aria-hidden="true">
+            <span></span>
+            <svg viewBox="0 0 80 48">
+              <path fill="#0c1831" d="M10 8h12v18H10z"/>
+              <path fill="#fcf00c" d="M26 14h12v12H26z"/>
+              <path fill="#fe7a04" d="M40 14h12v12H40z"/>
+              <path fill="#f7331a" d="M54 14h12v12H54z"/>
+              <path fill="#c1282a" stroke="#ffffff" stroke-width="2" d="M2 26h76L66 46H14z"/>
+            </svg>
+          </div>
+
+          <ul>
+            <!-- Goal I -->
+            <li class="goal reveal">
+              <span class="goal-number">I</span>
+              <div>
+                <p>To provide clear directions to all parties involved in the implementation of the trade policy measures by serving as a basis for unifying and coordinating actions across all stakeholders both domestically and internationally; and</p>
+              </div>
+            </li>
+
+            <!-- Goal II -->
+            <li class="goal reveal">
+              <span class="goal-number">II</span>
+              <div>
+                <p>To support PNG to become an internationally competitive export-driven economy that is supported by a strong domestic trade environment.</p>
+              </div>
+            </li>
+
+            <!-- Goal III -->
+            <li class="goal reveal">
+              <span class="goal-number">III</span>
+              <div>
+                <h3>Support Economic Growth</h3>
+                <ul>
+                  <li>Strengthen the role of trade as a key driver of national economic growth and sustainable development in line with the Trade Act 2023.</li>
+                  <li>Promote environmentally and socially responsible trade policies especially in the context of international agreements and sustainable trade practices for sustainable growth.</li>
+                </ul>
+              </div>
+            </li>
+
+            <!-- Goal IV -->
+            <li class="goal reveal">
+              <span class="goal-number">IV</span>
+              <div>
+                <h3>Enhance Trade Competitiveness &amp; Digital Transformation</h3>
+                <ul>
+                  <li>Support the digitalization of trade promoting, e-commerce, digital trade platforms and modern trade facilitation tools to improve efficiency and competitiveness.</li>
+                  <li>Facilitate the integration of innovative technologies to drive better trade practices and modernize supply chains.</li>
+                </ul>
+              </div>
+            </li>
+
+            <!-- Goal V -->
+            <!-- The current website cuts this sentence off at "development partners…". Add the rest here. -->
+            <li class="goal reveal">
+              <span class="goal-number">V</span>
+              <div>
+                <h3>Ensure Strategic Partnerships</h3>
+                <ul>
+                  <li>Support effective coordination and linkages between trade regulators, trade actors, trade facilitating agencies, development partners…</li>
+                </ul>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. VALUES ==================== -->
+    <section class="values">
+      <div class="wrap">
+        <h2>Values</h2>
+        <p class="values-intro">The National Trade Office is committed to maintaining a strong ethical foundation in all its operations ensuring that public service values are upheld. The following Corporate Values are derived from the Public Service Management Act (PSMA) 2014 and aligned with the Vision, Mission and Goals:</p>
+
+        <ul class="value-list">
+          <!-- Value I -->
+          <li class="value reveal">
+            <div class="value-pattern"><canvas data-weave="zigzag" aria-hidden="true"></canvas></div>
+            <h3><span>I</span> Integrity and Accountability</h3>
+            <p>We are committed to being honest, transparent and accountable in all our dealings ensuring that we take full responsibility for our decisions and actions.</p>
+            <p>We are committed to provide unbiased and sound trade policy advice to the government for the economic prosperity of our people.</p>
+          </li>
+
+          <!-- Value II -->
+          <li class="value reveal">
+            <div class="value-pattern"><canvas data-weave="diamonds" aria-hidden="true"></canvas></div>
+            <h3><span>II</span> Inclusive and Equal Opportunity</h3>
+            <p>We believe in equal value, rights and opportunities for all staff regardless of gender and or disability ensuring that everyone has the chance to participate fully in career development and advancement.</p>
+            <p>We promote a diverse and inclusive work environment where all employees are respected and valued for their contributions.</p>
+          </li>
+
+          <!-- Value III -->
+          <li class="value reveal">
+            <div class="value-pattern"><canvas data-weave="stripes" aria-hidden="true"></canvas></div>
+            <h3><span>III</span> Cooperation and Collaboration</h3>
+            <p>We strive to build strong relationships by cooperating with other government agencies, stakeholders and international partners to achieve common trade goals.</p>
+            <p>We foster collaboration to strengthen the efficiency and effectiveness of the trade policy coordination and implementation process.</p>
+          </li>
+
+          <!-- Value IV -->
+          <li class="value reveal">
+            <div class="value-pattern"><canvas data-weave="triangles" aria-hidden="true"></canvas></div>
+            <h3><span>IV</span> Excellence in Service and Performance</h3>
+            <p>We uphold the highest standards of work ethics and performance in everything we do ensuring that our work is always conducted with the utmost professionalism.</p>
+            <p>We continuously seek to improve and adapt our strategies and processes to meet evolving trade challenges and opportunities.</p>
+          </li>
+
+          <!-- Value V -->
+          <li class="value reveal">
+            <div class="value-pattern"><canvas data-weave="blocks" aria-hidden="true"></canvas></div>
+            <h3><span>V</span> Commitment to Safety and Respectful Workplace</h3>
+            <p>We ensure that our workplace is free from violence, intimidation and harassment, creating a safe and respectful environment for all staff.</p>
+            <p>Any incidents of physical threats or attacks will be addressed immediately, maintaining a healthy supportive work culture.</p>
+          </li>
+
+          <!-- Value VI -->
+          <li class="value reveal">
+            <div class="value-pattern"><canvas data-weave="stars" aria-hidden="true"></canvas></div>
+            <h3><span>VI</span> Moral Leadership and Ethical Conduct</h3>
+            <p>We lead with high moral and ethical values based on Christian principles ensuring that we act with integrity, fairness and respect in all our dealings.</p>
+            <p>We take ownership of all tasks and decisions entrusted to us and are dedicated to fostering positive change in the national trade landscape.</p>
+          </li>
+
+          <!-- Value VII -->
+          <li class="value reveal">
+            <div class="value-pattern"><canvas data-weave="waves" aria-hidden="true"></canvas></div>
+            <h3><span>VII</span> Adaptability and Resilience</h3>
+            <p>We recognize the importance of adapting to change in an ever-evolving global trade environment demonstrating resilience in the face of challenges.</p>
+            <p>We are committed to embracing new opportunities and innovative solutions that drive trade efficiency and sustainability.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ==================== 8. CONTACT ==================== -->
+    <section class="contact on-dark">
+      <div class="wrap">
+        <div class="reveal">
+          <h2>Not sure who to talk to?</h2>
+          <a class="contact-email" href="mailto:help-desk@nto.gov.pg">help-desk@nto.gov.pg</a>
+        </div>
+
+        <div class="reveal">
+          <address>
+            <a href="tel:+6753016600">(675) 301-6600</a><br>
+            First Floor, Enchi House<br>
+            Hohola, NCD, Papua New Guinea
+          </address>
+          <div class="contact-buttons">
+            <a class="btn" href="https://nto.gov.pg/contact/">Contact us</a>
+            <button class="btn btn-outline" type="button" id="open-complaints">Make a complaint</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 9. FOOTER ==================== -->
+  <footer class="footer on-dark">
+    <div class="wrap">
+      <img src="https://nto.gov.pg/wp-content/uploads/2022/12/560px-Emblem_of_Papua_New_Guinea.svg_-1-500x299.png" alt="">
+      <p>
+        The Independent State of Papua New Guinea<br>
+        Copyright © <span id="year">2026</span> National Trade Office
+      </p>
+      <a href="https://nto.gov.pg/?page_id=17637">Help desk</a>
+      <a href="https://www.facebook.com/ntopng/">Facebook</a>
+      <a href="https://www.linkedin.com/company/96079355/">LinkedIn</a>
+    </div>
+  </footer>
+
+  <!-- ==================== 10. COMPLAINTS POP-UP ====================
+       Uses the same field names and form number (6226) as the
+       Contact Form 7 form on the current website. -->
+  <dialog class="complaints" id="complaints" aria-labelledby="complaints-title">
+    <div class="complaints-top">
+      <h2 id="complaints-title">Make a complaint</h2>
+      <button class="complaints-close" type="button" id="close-complaints">Close</button>
+    </div>
+
+    <form action="https://nto.gov.pg/our-vision-mission-goals-values/#wpcf7-f6226-o1" method="post">
+      <!-- Hidden settings that Contact Form 7 needs -->
+      <input type="hidden" name="_wpcf7" value="6226">
+      <input type="hidden" name="_wpcf7_version" value="6.1.6">
+      <input type="hidden" name="_wpcf7_locale" value="en_US">
+      <input type="hidden" name="_wpcf7_unit_tag" value="wpcf7-f6226-o1">
+      <input type="hidden" name="_wpcf7_container_post" value="0">
+      <input type="hidden" name="_wpcf7_posted_data_hash" value="">
+
+      <label>
+        Your name
+        <input type="text" name="your-name" maxlength="400" autocomplete="name" required>
+      </label>
+      <label>
+        Your email
+        <input type="email" name="your-email" maxlength="400" autocomplete="email" required>
+      </label>
+      <label>
+        Subject
+        <input type="text" name="your-subject" maxlength="400" required>
+      </label>
+      <label>
+        Your complaint
+        <textarea name="your-complaint" rows="5" maxlength="2000" required></textarea>
+      </label>
+
+      <button class="btn" type="submit">Send complaint</button>
+    </form>
+  </dialog>
+
+  <!-- ==================== 11. SCRIPTS ==================== -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+
+      /* ---------- Copyright year ---------- */
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      /* ---------- Menu ---------- */
+      var menuButton = document.querySelector('.menu-button');
+      var mainNav = document.getElementById('main-nav');
+      var submenuButtons = Array.from(document.querySelectorAll('.menu > li > button'));
+
+      function closeSubmenus(except) {
+        submenuButtons.forEach(function (button) {
+          if (button !== except) {
+            button.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      function setMenu(open) {
+        mainNav.classList.toggle('open', open);
+        menuButton.setAttribute('aria-expanded', open);
+        menuButton.textContent = open ? 'Close' : 'Menu';
+      }
+
+      menuButton.addEventListener('click', function () {
+        setMenu(!mainNav.classList.contains('open'));
+      });
+
+      submenuButtons.forEach(function (button) {
+        button.addEventListener('click', function () {
+          var isOpen = button.getAttribute('aria-expanded') === 'true';
+          closeSubmenus(button);
+          button.setAttribute('aria-expanded', !isOpen);
+        });
+      });
+
+      // Close the menu when the visitor clicks somewhere else
+      document.addEventListener('click', function (event) {
+        if (!event.target.closest('.header')) {
+          closeSubmenus();
+          setMenu(false);
+        }
+      });
+
+      // Close the menu with the Escape key
+      document.addEventListener('keydown', function (event) {
+        if (event.key !== 'Escape') {
+          return;
+        }
+        var openButton = submenuButtons.find(function (button) {
+          return button.getAttribute('aria-expanded') === 'true';
+        });
+        if (openButton) {
+          closeSubmenus();
+          openButton.focus();
+        } else if (mainNav.classList.contains('open')) {
+          setMenu(false);
+          menuButton.focus();
+        }
+      });
+
+      /* ---------- Complaints pop-up ---------- */
+      var complaints = document.getElementById('complaints');
+
+      document.getElementById('open-complaints').addEventListener('click', function () {
+        complaints.showModal();
+      });
+
+      document.getElementById('close-complaints').addEventListener('click', function () {
+        complaints.close();
+      });
+
+      /* ---------- Pictures: hide any that cannot load ---------- */
+      document.querySelectorAll('img').forEach(function (image) {
+        function hide() {
+          image.style.display = 'none';
+        }
+        if (image.complete && !image.naturalWidth) {
+          hide();
+        }
+        image.addEventListener('error', hide);
+      });
+
+      /* ---------- Woven patterns ----------
+         Each pattern returns a colour for one stitch (x across, y down). */
+      var RED = '#c1282a';
+      var NAVY = '#0c1831';
+      var CHARCOAL = '#383838';
+      var GREY = '#eaeaea';
+      var WHITE = '#ffffff';
+
+      function wrapAround(value, size) {
+        return ((value % size) + size) % size;
+      }
+
+      function mirror(value, size) {
+        return Math.abs(wrapAround(value, size) - size / 2);
+      }
+
+      var patterns = {
+        diamonds: function (x, y) {
+          var d = mirror(x + 7, 14) + mirror(y + 7, 14);
+          return d < 2 ? RED : d < 5 ? WHITE : d < 7 ? NAVY : d < 9 ? RED : NAVY;
+        },
+        zigzag: function (x, y) {
+          var k = wrapAround(y + mirror(x, 16), 12);
+          return k < 4 ? RED : k < 6 ? WHITE : k < 7 ? NAVY : k < 9 ? WHITE : RED;
+        },
+        waves: function (x, y) {
+          var k = wrapAround(y + mirror(x, 12), 14);
+          return k < 3 ? WHITE : k < 5 ? GREY : k < 6 ? RED : NAVY;
+        },
+        stripes: function (x, y) {
+          var k = wrapAround(x + y, 14);
+          return k < 3 ? NAVY : k < 5 ? RED : WHITE;
+        },
+        triangles: function (x, y) {
+          var row = wrapAround(y, 16);
+          var side = mirror(x, 16);
+          if (row < 2) {
+            return RED;
+          }
+          return side < (row - 2) * 0.5 ? WHITE : side < (row - 2) * 0.5 + 1.6 ? RED : CHARCOAL;
+        },
+        blocks: function (x, y) {
+          var column = wrapAround(x + (wrapAround(y, 16) < 8 ? 0 : 6), 12);
+          var row = wrapAround(y, 8);
+          return column < 2 || row < 2 ? WHITE : column < 4 || row < 3 ? NAVY : RED;
+        },
+        stars: function (x, y) {
+          var across = mirror(x, 16);
+          var down = mirror(y, 16);
+          var nearest = Math.min(across, down);
+          var spread = across + down;
+          return spread < 2 ? RED : nearest < 1 && spread < 7 ? WHITE : spread < 5 ? WHITE : spread > 13 ? RED : NAVY;
+        }
+      };
+
+      function drawPattern(canvas) {
+        var width = canvas.clientWidth;
+        var height = canvas.clientHeight;
+        if (!width || !height) {
+          return;
+        }
+
+        var sharpness = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = width * sharpness;
+        canvas.height = height * sharpness;
+
+        var pen = canvas.getContext('2d');
+        var pattern = patterns[canvas.dataset.weave];
+        // Finer stitches on small patterns
+        var stitches = Math.round(width / (width < 160 ? 7 : 11));
+        var size = width / stitches;
+        var rowHeight = size * 0.92;
+
+        pen.scale(sharpness, sharpness);
+        pen.fillStyle = NAVY;
+        pen.fillRect(0, 0, width, height);
+        pen.lineCap = 'round';
+        pen.lineWidth = size * 0.44;
+
+        for (var y = 0; y * rowHeight < height; y++) {
+          for (var x = 0; x < stitches; x++) {
+            var centreX = x * size + size / 2;
+            var centreY = y * rowHeight + rowHeight / 2;
+            pen.strokeStyle = pattern(x, y);
+            pen.beginPath();
+            pen.moveTo(centreX - size * 0.27, centreY - rowHeight * 0.34);
+            pen.lineTo(centreX, centreY + rowHeight * 0.3);
+            pen.lineTo(centreX + size * 0.27, centreY - rowHeight * 0.34);
+            pen.stroke();
+          }
+        }
+      }
+
+      function drawAllPatterns() {
+        document.querySelectorAll('[data-weave]').forEach(drawPattern);
+      }
+
+      drawAllPatterns();
+
+      // Draw again if the screen changes width (for example, a tablet is turned)
+      var lastWidth = window.innerWidth;
+      var resizeTimer;
+      window.addEventListener('resize', function () {
+        if (window.innerWidth === lastWidth) {
+          return;
+        }
+        lastWidth = window.innerWidth;
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(drawAllPatterns, 120);
+      });
+
+      /* ---------- Ship in the header ---------- */
+      function updateProgress() {
+        var distance = root.scrollHeight - window.innerHeight;
+        var progress = distance > 0 ? Math.min(1, Math.max(0, window.scrollY / distance)) : 0;
+        root.style.setProperty('--progress', progress);
+        root.classList.toggle('scrolled', window.scrollY > 60);
+      }
+
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      updateProgress();
+
+      /* ---------- Cards appear while scrolling ---------- */
+      var prefersStill = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersStill || !('IntersectionObserver' in window)) {
+        return;
+      }
+
+      root.classList.add('motion');
+
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('shown');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { rootMargin: '0px 0px -8% 0px' });
+
+      document.querySelectorAll('.reveal').forEach(function (element) {
+        observer.observe(element);
+      });
+
+      // Keyboard users never land on something that is still hidden
+      document.addEventListener('focusin', function (event) {
+        var hidden = event.target.closest('.reveal:not(.shown)');
+        if (hidden) {
+          hidden.classList.add('shown');
+        }
+      });
+
+      /* ---------- Vision words and the ship on the goals route ---------- */
+      var visionText = document.querySelector('.vision-text');
+      var visionWords = visionText.textContent.trim().split(/\s+/).map(function (text) {
+        var word = document.createElement('span');
+        word.className = 'word';
+        word.textContent = text;
+        return word;
+      });
+
+      visionText.textContent = '';
+      visionWords.forEach(function (word, index) {
+        visionText.append(word, index < visionWords.length - 1 ? ' ' : '');
+      });
+
+      var goalList = document.querySelector('.goal-list');
+
+      function limit(value) {
+        return Math.max(0, Math.min(1, value));
+      }
+
+      function updatePageEffects() {
+        var screen = window.innerHeight;
+
+        // How much of the vision has been reached
+        var visionBox = visionText.getBoundingClientRect();
+        var read = limit((screen * 0.95 - visionBox.top) / (visionBox.height + screen * 0.2));
+        visionWords.forEach(function (word, index) {
+          if (index < read * visionWords.length) {
+            word.classList.add('lit');
+          }
+        });
+
+        // How far the ship has sailed past the goals
+        var goalsBox = goalList.getBoundingClientRect();
+        var sailed = limit((screen * 0.6 - goalsBox.top) / goalsBox.height);
+        goalList.style.setProperty('--sailed', sailed);
+      }
+
+      window.addEventListener('scroll', updatePageEffects, { passive: true });
+      window.addEventListener('resize', updatePageEffects);
+      updatePageEffects();
+    })();
+  </script>
+</body>
+
+</html>
